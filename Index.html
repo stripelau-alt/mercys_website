@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mercy's First Static Webpage</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #873c60;
+  text-align: center;
+}
+
+header {
+  background: linear-gradient(135deg, #ffb6d5, #f78fbd);
+  padding: 45px 15px;
+  color: white;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+header p {
+  font-size: 17px;
+}
+
+section {
+  background: white;
+  margin: 22px auto;
+  padding: 25px;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #e9a8c5;
+}
+
+h2 {
+  color: #e75480;
+}
+
+button {
+  background: #f48fb1;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  margin: 8px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d94f89;
+}
+
+.hidden {
+  display: none;
+}
+
+.reveal {
+  background: #fff0f5;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  padding: 25px;
+  color: #b45b82;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎀 Mercy's First Static Webpage 🎀</h1>
+  <p>Welcome to my little corner of the internet! 💗</p>
+</header>
+
+<section>
+  <h2>🌸 About Me</h2>
+  <p>Hello! My name is Mercy.</p>
+  <p>Welcome to my first website. I am learning how to
+  create beautiful things with technology!</p>
+
+  <button onclick="show('about')">
+    Get to know me 💕
+  </button>
+
+  <div id="about" class="hidden reveal">
+    I am creative, curious and always ready to learn
+    something new!
+  </div>
+</section>
+
+<section>
+  <h2>🎨 My Hobbies</h2>
+  <p>Want to know what I enjoy doing?</p>
+
+  <button onclick="show('hobby1')">Drawing ✏️</button>
+  <button onclick="show('hobby2')">Music 🎵</button>
+  <button onclick="show('hobby3')">Reading 📚</button>
+
+  <div id="hobby1" class="hidden reveal">
+    I enjoy drawing and expressing my creativity!
+  </div>
+
+  <div id="hobby2" class="hidden reveal">
+    I enjoy listening to music and discovering songs.
+  </div>
+
+  <div id="hobby3" class="hidden reveal">
+    I love exploring interesting stories and books.
+  </div>
+</section>
+
+<section>
+  <h2>💌 A Little Surprise</h2>
+  <p>There is a little message waiting for you!</p>
+
+  <button onclick="show('surprise')">
+    Open my surprise 🎁
+  </button>
+
+  <div id="surprise" class="hidden reveal">
+    You are amazing! Never stop learning,
+    dreaming and being yourself! 💗
+  </div>
+</section>
+
+<footer>
+  Made with 💗 by Mercy
+  <p>My first step into the world of web development!</p>
+</footer>
+
+<script>
+function show(id) {
+  const item = document.getElementById(id);
+
+  item.style.display =
+    item.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
