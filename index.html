@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercy's Little World 🌸</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e8eaf6);
+            min-height: 100vh;
+            color: #444;
+            overflow-x: hidden;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        /* Floating decorations */
+
+        .floating {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: float 5s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        .heart1 { top: 10%; left: 8%; }
+        .heart2 { top: 75%; right: 10%; animation-delay: 1s; }
+        .heart3 { top: 45%; right: 5%; animation-delay: 2s; }
+        .heart4 { bottom: 10%; left: 12%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(15deg); }
+        }
+
+        /* Welcome screen */
+
+        #welcome {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .welcome-card {
+            background: rgba(255,255,255,0.9);
+            max-width: 600px;
+            width: 100%;
+            padding: 55px 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(150,80,120,0.15);
+            animation: slideUp 1s ease;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .welcome-card h1 {
+            color: #ad4778;
+            font-size: 36px;
+            margin: 20px 0 15px;
+        }
+
+        .welcome-card p {
+            color: #777;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .start-btn {
+            background: #ad4778;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #87335c;
+            transform: scale(1.07);
+        }
+
+        /* Main website */
+
+        #website {
+            display: none;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 45px 30px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease;
+        }
+
+        .profile-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ad4778;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            color: #777;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #ad4778;
+            margin: 35px 0 20px;
+            font-size: 24px;
+        }
+
+        /* Hobby cards */
+
+        .hobby-card {
+            background: #fff5f8;
+            border: 1px solid #f7dce7;
+            border-radius: 16px;
+            margin: 14px 0;
+            overflow: hidden;
+            text-align: left;
+            animation: slideUp 0.7s ease both;
+        }
+
+        .hobby-card:nth-child(2) { animation-delay: 0.1s; }
+        .hobby-card:nth-child(3) { animation-delay: 0.2s; }
+        .hobby-card:nth-child(4) { animation-delay: 0.3s; }
+        .hobby-card:nth-child(5) { animation-delay: 0.4s; }
+        .hobby-card:nth-child(6) { animation-delay: 0.5s; }
+        .hobby-card:nth-child(7) { animation-delay: 0.6s; }
+
+        .hobby-btn {
+            width: 100%;
+            background: transparent;
+            color: #87335c;
+            padding: 19px;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hobby-btn:hover {
+            background: #fce4ec;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .hobby-btn[aria-expanded="true"] .arrow {
+            transform: rotate(180deg);
+        }
+
+        .description {
+            display: none;
+            padding: 0 19px 20px;
+            color: #777;
+            line-height: 1.7;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .description.show {
+            display: block;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            background: #eee7f5;
+            color: #87518d;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e1d1ec;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* Animations */
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @media (max-width: 500px) {
+            .welcome-card h1 { font-size: 29px; }
+            h1 { font-size: 28px; }
+            .container { padding: 35px 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating decorations -->
+
+    <div class="floating heart1">💗</div>
+    <div class="floating heart2">✨</div>
+    <div class="floating heart3">🌸</div>
+    <div class="floating heart4">💖</div>
+
+    <!-- Welcome screen -->
+
+    <section id="welcome">
+
+        <div class="welcome-card">
+
+            <div class="welcome-icon">🌷</div>
+
+            <h1>Welcome to My World!</h1>
+
+            <p>
+                Hello there! I'm Mercy, and this is my little
+                corner of the internet. I've got a few things
+                to share with you, so come on in!
+            </p>
+
+            <button class="start-btn" onclick="enterWebsite()">
+                Let's Explore! ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Main website -->
+
+    <main id="website">
+
+        <div class="container">
+
+            <div class="profile-icon">🌸</div>
+
+            <h1>Mercy's First Website</h1>
+
+            <p class="intro">
+                Hello! My name is Mercy. Welcome to my first
+                website! This is where I get to share some of
+                the things I enjoy doing. Take a look around
+                and discover a little more about me!
+            </p>
+
+            <h2 class="section-title">
+                A Few Things I Love 💕
+            </h2>
+
+            <!-- Hobby 1 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="reading"
+                    onclick="toggleHobby(this, 'reading')">
+                    <span>📚 Reading</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="reading">
+                    I enjoy reading books, discovering new
+                    stories and learning interesting things
+                    from different authors.
+                </p>
+            </div>
+
+            <!-- Hobby 2 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="math"
+                    onclick="toggleHobby(this, 'math')">
+                    <span>🔢 Mathematics</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="math">
+                    I enjoy solving mathematical problems,
+                    working with numbers and challenging
+                    my mind with interesting calculations.
+                </p>
+            </div>
+
+            <!-- Hobby 3 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="drawing"
+                    onclick="toggleHobby(this, 'drawing')">
+                    <span>🎨 Drawing</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="drawing">
+                    Drawing allows me to express my creativity
+                    and turn the ideas in my imagination
+                    into beautiful pictures.
+                </p>
+            </div>
+
+            <!-- Hobby 4 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="music"
+                    onclick="toggleHobby(this, 'music')">
+                    <span>🎵 Listening to Music</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="music">
+                    Music helps me relax, lifts my mood
+                    and makes ordinary moments special.
+                </p>
+            </div>
+
+            <!-- Hobby 5 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="dancing"
+                    onclick="toggleHobby(this, 'dancing')">
+                    <span>💃 Dancing</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="dancing">
+                    Dancing is a fun way to express myself,
+                    enjoy music and have a good time.
+                </p>
+            </div>
+
+            <!-- Hobby 6 -->
+
+            <div class="hobby-card">
+                <button class="hobby-btn"
+                    aria-expanded="false"
+                    aria-controls="learning"
+                    onclick="toggleHobby(this, 'learning')">
+                    <span>💡 Learning New Things</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <p class="description" id="learning">
+                    I love discovering new ideas, gaining
+                    knowledge and finding out how things work.
+                </p>
+            </div>
+
+            <button class="back-btn" onclick="goBack()">
+                ← Back to Welcome
+            </button>
+
+            <footer>
+                Made with 💗 by Mercy | 2026
+                <br><br>
+                Thank you for visiting my website!
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function enterWebsite() {
+            document.getElementById("welcome").style.display = "none";
+
+            const website = document.getElementById("website");
+
+            website.style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function goBack() {
+            document.getElementById("website").style.display = "none";
+
+            document.getElementById("welcome").style.display = "flex";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function toggleHobby(button, id) {
+            const description = document.getElementById(id);
+
+            const isOpen = description.classList.toggle("show");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+    </script>
+
+</body>
+</html>
